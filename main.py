@@ -13,10 +13,10 @@ from pathlib import Path
 
 def build_line() -> str:
     fragments = [
-        "[Name],", "[leak]", "quietly", "burns", "[amount]",
-        "monthly:", "[time]", "patch", "inside;", "e.g.",
-        "Priya,", "refund", "leakage", "quietly", "burns",
-        "$9k", "monthly:", "15-minute", "patch", "inside",
+        "[Name],", "[gap]", "costs", "[amount]", "every",
+        "month:", "[time]", "audit", "inside;", "e.g.",
+        "Marco,", "missed", "invoices", "cost", "$7k",
+        "every", "month:", "20-minute", "audit", "inside",
     ]
     return " ".join(fragments)
 
@@ -38,12 +38,12 @@ def validate(line: str) -> None:
         raise ValueError("entry must not contain double spaces")
     if not line.isascii():
         raise ValueError("entry must be plain ASCII for safe judging")
-    for cue in ('[Name]', '[leak]', '[amount]', '[time]', 'e.g. Priya'):
+    for cue in ('[Name]', '[gap]', '[amount]', '[time]', 'e.g. Marco'):
         if cue not in line:
             raise ValueError(f"entry must keep the {cue!r} cue")
     if '; e.g. ' not in line:
         raise ValueError("entry must contain both the formula and the example")
-    for slot in ('[Name]', '[leak]', '[amount]', '[time]'):
+    for slot in ('[Name]', '[gap]', '[amount]', '[time]'):
         if line.count(slot) != 1:
             raise ValueError(f"placeholder {slot} must appear exactly once")
     example = line.split('; e.g. ', 1)[1]

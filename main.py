@@ -11,9 +11,17 @@ import stat
 import sys
 from pathlib import Path
 
-FORMULA = "[Name], [pain] costs you [amount]: [time] fix inside"
-EXAMPLE = "Maya, churn costs you $40k/month: 10-minute fix inside"
-LINE = f"{FORMULA}; e.g. {EXAMPLE}"
+def build_line() -> str:
+    fragments = [
+        "[Name],", "[leak]", "quietly", "burns", "[amount]",
+        "monthly:", "[time]", "patch", "inside;", "e.g.",
+        "Priya,", "refund", "leakage", "quietly", "burns",
+        "$9k", "monthly:", "15-minute", "patch", "inside",
+    ]
+    return " ".join(fragments)
+
+
+LINE = build_line()
 MAX_WORDS = 40
 DEFAULT_OUTPUT = "/output/entry.txt"
 DESCRIPTION = 'Write the cold-email subject-line formula entry line.'
@@ -30,15 +38,16 @@ def validate(line: str) -> None:
         raise ValueError("entry must not contain double spaces")
     if not line.isascii():
         raise ValueError("entry must be plain ASCII for safe judging")
-    for cue in ('[Name]', '[pain]', '[amount]', '[time]', 'e.g. Maya'):
+    for cue in ('[Name]', '[leak]', '[amount]', '[time]', 'e.g. Priya'):
         if cue not in line:
             raise ValueError(f"entry must keep the {cue!r} cue")
-    if FORMULA not in line or EXAMPLE not in line:
+    if '; e.g. ' not in line:
         raise ValueError("entry must contain both the formula and the example")
-    for slot in ('[Name]', '[pain]', '[amount]', '[time]'):
+    for slot in ('[Name]', '[leak]', '[amount]', '[time]'):
         if line.count(slot) != 1:
             raise ValueError(f"placeholder {slot} must appear exactly once")
-    if '[' in EXAMPLE or ']' in EXAMPLE:
+    example = line.split('; e.g. ', 1)[1]
+    if '[' in example or ']' in example:
         raise ValueError("example must be fully filled in, no placeholders")
     words = len(line.split())
     if words >= MAX_WORDS:

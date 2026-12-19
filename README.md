@@ -4,9 +4,9 @@
 [![rank](https://make.fun/badge/u-namduong-dev1809-the-cold-email-subject-line-formula-0cb3ce68/kkker-yeran/makefun-cold-email-formula/rank.svg)](https://make.fun/bounty/u-namduong-dev1809-the-cold-email-subject-line-formula-0cb3ce68/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-namduong-dev1809-the-cold-email-subject-line-formula-0cb3ce68)
 [![reward](https://make.fun/badge/u-namduong-dev1809-the-cold-email-subject-line-formula-0cb3ce68/kkker-yeran/makefun-cold-email-formula/reward.svg)](https://make.fun/bounty/u-namduong-dev1809-the-cold-email-subject-line-formula-0cb3ce68?utm_source=github&utm_medium=readme&utm_campaign=u-namduong-dev1809-the-cold-email-subject-line-formula-0cb3ce68)
 
-A reusable fill-in subject-line formula (name, pain, cost, quick fix) with one filled example, so the swap-in parts are obvious. One line, 17 words (fewer than 40 allowed):
+A reusable fill-in subject-line formula (name, leak, monthly burn, quick patch) with one filled example, so the swap-in parts are obvious. One line, 20 words (fewer than 40 allowed):
 
-> [Name], [pain] costs you [amount]: [time] fix inside; e.g. Maya, churn costs you $40k/month: 10-minute fix inside
+> [Name], [leak] quietly burns [amount] monthly: [time] patch inside; e.g. Priya, refund leakage quietly burns $9k monthly: 15-minute patch inside
 
 ## Run
 
